@@ -1,0 +1,153 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+skos:definition a owl:AnnotationProperty .
+
+# Reference rows, before the axioms. Particular, then stereotype, on every class.
+#
+# XML Information Set. T2. Cited edition "XML Information Set (Second Edition), 2004".
+# Modeled edition "XML Information Set (Second Edition), 4 February 2004".
+# The undated latest-version address is not an edition match. T3 does not apply.
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/infoset#.
+# It does not redeclare an infoset class. The normalized value, attribute type,
+# references, namespace name, local name, and attributes properties stay with
+# the infoset owner.
+# This owner axiom is false of xmlid:XmlIdAttribute: an attribute information
+# item is an abstract description and is not an intrinsic mode. The alignment
+# module states markup:alignsWith. That triple is not a subclass.
+#
+# XML 1.0. T2. Cited edition "XML 1.0 (Third Edition), 2004".
+# Modeled edition "XML 1.0 (Fifth Edition, 26 November 2008)".
+# This module does not owl:imports https://hiltonroscoe.com/ns/gufo/xml#.
+# It does not declare xml1:Element.
+# No owner axiom of xml1:Attribute is false of xmlid:XmlIdAttribute.
+# xml1:Attribute is an intrinsic mode, a named aspect of an element other than
+# type and content. It has no uniqueness restriction and no restriction that
+# an element has one ID-typed attribute. Those are validity-constraint
+# individuals in the XML ontology, not axioms of xml1:Attribute.
+# Narrowing would be a gufo:SubKind, because a gufo:Kind cannot specialize a
+# gufo:Kind. The edition test failed first, so this class is not a subclass.
+# The alignment module states markup:alignsWith.
+# Uniqueness is xmlid:IdUniquenessConstraint. It is not a second attribute class.
+# xml:id processing does not impose one ID-typed attribute on an element.
+#
+# Namespaces in XML. T2. Cited edition "Namespaces in XML, 1999".
+# Modeled edition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)".
+# This module does not import https://hiltonroscoe.com/ns/gufo/xmlns#.
+# It does not declare an NCName class. That class stays with the namespaces owner.
+#
+# XML 1.1. T2. Cited edition "XML 1.1, 2004".
+# Modeled edition "XML 1.1 (Second Edition), 16 August 2006".
+# This module does not import https://hiltonroscoe.com/ns/gufo/xml11#.
+# It does not declare an element class.
+#
+# Namespaces in XML 1.1, 2004. T4. No ontology. Not an import of the 1.0 ontology.
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#processing> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlid#> ;
+    dc:title "gUFO-xml:id processing"@en ;
+    rdfs:comment "The xml:id attribute, the processor, the processing events, and the constraints. The spine imports gUFO and markup only."@en .
+
+xmlid:XmlIdLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "xml:id language"@en ;
+    skos:definition "The rule-set of this recommendation: the xml:id attribute, the processing steps, and the constraints. The publication that states the rules is an object."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The language is not the recommendation object and not an XML document grammar."@en .
+
+xmlid:XmlIdProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "xml:id processor"@en ;
+    skos:definition "A software module that works with an XML processor to provide access to the identifiers in a document."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: the recommendation names one software module and does not divide it into functional parts, member objects, or an amount of matter, so it is not a functional complex, a collection, or a quantity. The module is not the assignment event."@en .
+
+xmlid:XmlIdError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "xml:id error"@en ;
+    skos:definition "A situation in which an xml:id constraint fails of an xml:id attribute. The failure is not fatal to XML processing."@en ;
+    cov:clauseNumber "2" ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Situation, then gufo:SituationType. An error in this ontology is a subclass of markup:Violation. The processor should report it. Silence is not a second error class."@en .
+
+xmlid:IdTypeAssignment a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "ID type assignment"@en ;
+    skos:definition "A process that causes an xml:id attribute value to be an ID. The assignment runs even when a constraint fails of that attribute."@en ;
+    cov:clauseNumber "2" ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Event, then gufo:EventType. The assignment is not the processor and not the attribute. Setting an infoset attribute-type property is one reporting mechanism. That property stays with the infoset owner and is not declared here."@en .
+
+xmlid:XmlIdAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "xml:id attribute"@en ;
+    skos:definition "An intrinsic mode whose name is xml:id and that inheres in one endurant. The mode is the attribute this recommendation defines."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. No owner axiom of xml1:Attribute is false of this class. The edition test for XML 1.0 failed, so this class is not a subclass of that attribute. A Kind does not specialize a Kind. Uniqueness is not this class. This module does not declare xml1:Element. The bearer is an endurant. It is not redeclared as an element class."@en .
+
+xmlid:IdValueNormalization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "ID value normalization"@en ;
+    skos:definition "A process that normalizes an xml:id attribute value by removing leading and trailing spaces and collapsing each remaining space sequence. The normalized result is written to the infoset normalized-value property."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Event, then gufo:EventType. The normalized-value property stays with the infoset owner. This class does not declare it."@en .
+
+xmlid:NcNameConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "NCName constraint"@en ;
+    skos:definition "A rule that the normalized value of an xml:id attribute is an NCName of the Namespaces recommendation whose version matches the document. The normalized-value property stays with the infoset owner."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The NCName grammar stays with the namespaces owner. This class is the rule, not a second attribute."@en .
+
+xmlid:DeclaredTypeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "declared type constraint"@en ;
+    skos:definition "A rule that every declaration of an xml:id attribute specifies ID, and that a declared type of such an attribute, when one is present, is ID."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. A declaration of another type fails this rule. Validity under a DTD or a schema stays with that technology."@en .
+
+xmlid:IdUniquenessConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "ID uniqueness constraint"@en ;
+    skos:definition "A rule that the values of all ID-typed attributes in one document, including every xml:id attribute, are unique. The rule is not an attribute class."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. Uniqueness is this constraint. It is not a second attribute class. xml:id processing does not require an element to carry only one ID-typed attribute."@en .
+
+xmlid:AssignmentReport a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "assignment report"@en ;
+    skos:definition "A process that makes an application aware of the xml:id attributes that received ID type assignment. The reporting mechanism is implementation-dependent."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Event, then gufo:EventType. One mechanism sets the infoset attribute-type property. Another sets a schema type definition. Neither property is declared here. The infoset property stays with the infoset owner."@en .
+
+xmlid:XmlIdConformance a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "xml:id conformance"@en ;
+    skos:definition "A situation that obtains when a document produces no xml:id error. An application that validates also follows its validation technology. An application that does not validate recognizes xml:id attributes and follows these constraints."@en ;
+    cov:clauseNumber "7.1" ;
+    rdfs:comment "Situation, then gufo:SituationType. Conformance is not the error situation. The document class stays in the XML ontology. This module does not declare xml1:Element and does not declare a document class."@en .
+
+xmlid:NoExtension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "no extension"@en ;
+    skos:definition "A rule that fixes the attribute name, the values that count as IDs, and the places those attributes occur. The recommendation states no extension of those three."@en ;
+    cov:clauseNumber "8" ;
+    rdfs:comment "Abstract individual, then gufo:AbstractIndividualType. The fixed name is not a second attribute class."@en .
+
+xmlid:XmlIdAttribute owl:disjointWith xmlid:IdUniquenessConstraint ,
+        xmlid:NcNameConstraint ,
+        xmlid:DeclaredTypeConstraint ,
+        xmlid:NoExtension .
+
+xmlid:XmlIdProcessor owl:disjointWith xmlid:IdTypeAssignment ,
+        xmlid:IdValueNormalization ,
+        xmlid:AssignmentReport .
+
+xmlid:XmlIdError owl:disjointWith xmlid:XmlIdConformance ,
+        xmlid:IdTypeAssignment .

@@ -1,0 +1,28 @@
+FILE references/REC-xml-id-20050909.html
+SECTIONS
+xml-id-version-1-0		  xml:id Version 1.0
+w3c-recommendation-9-september-2005	xml-id-version-1-0	  W3C Recommendation 9 September 2005
+abstract	xml-id-version-1-0	  Abstract
+status-of-this-document	xml-id-version-1-0	  Status of this Document
+table-of-contents	xml-id-version-1-0	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	xml-id-version-1-0	  1 Introduction
+2-terminology	xml-id-version-1-0	  2 Terminology
+dt-id-assignment	xml-id-version-1-0	  3 Syntax
+4-processing-xml-id-attributes	xml-id-version-1-0	  4 Processing  xml:id  Attributes
+5-informing-the-application	xml-id-version-1-0	  5 Informing the Application
+6-errors	xml-id-version-1-0	  6 Errors
+7-conformance	xml-id-version-1-0	  7 Conformance
+7-1-conformance-to-xml-id	7-conformance	  7.1 Conformance to xml:id
+7-2-xml-information-set-conformance	7-conformance	  7.2 XML Information Set Conformance
+8-extensibility	xml-id-version-1-0	  8 Extensibility
+a-references	xml-id-version-1-0	  A References
+XMLNS11	xml-id-version-1-0	  B References (Non-Normative)
+SOAP	xml-id-version-1-0	  C Impact on Canonicalization (Non-Normative)
+d-validation-technologies-non-normative	xml-id-version-1-0	  D Validation Technologies (Non-Normative)
+d-1-with-dtd-validation	d-validation-technologies-non-normative	  D.1 With DTD Validation
+d-2-with-xml-schema-validation	d-validation-technologies-non-normative	  D.2 With XML Schema Validation
+d-3-with-relax-ng-validation	d-validation-technologies-non-normative	  D.3 With RELAX NG Validation
+e-attribute-value-normalization-on-ids-non-normative	xml-id-version-1-0	  E Attribute Value Normalization on IDs (Non-Normative)
+PRODUCTIONS
+PROVISIONS

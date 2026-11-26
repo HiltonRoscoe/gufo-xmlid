@@ -1,0 +1,106 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#coverage> a owl:Ontology ;
+    dc:title "gUFO-xml:id clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Definitions are not copied from the recommendation."@en .
+
+xmlid:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:XmlIdLanguage ;
+    rdfs:label "1 coverage"@en .
+
+xmlid:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:XmlIdProcessor ;
+    rdfs:label "2 coverage"@en .
+
+xmlid:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:XmlIdAttribute ;
+    rdfs:label "3 coverage"@en .
+
+xmlid:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:IdTypeAssignment , xmlid:IdValueNormalization ,
+        xmlid:NcNameConstraint , xmlid:DeclaredTypeConstraint , xmlid:IdUniquenessConstraint ;
+    rdfs:label "4 coverage"@en .
+
+xmlid:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:AssignmentReport ;
+    rdfs:label "5 coverage"@en .
+
+xmlid:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:XmlIdError ;
+    rdfs:label "6 coverage"@en .
+
+xmlid:Coverage-7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:XmlIdConformance ;
+    rdfs:label "7.1 coverage"@en .
+
+xmlid:Coverage-7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 7.2 names element information items, attribute information items, and the attributes, namespace name, local name, normalized value, and attribute type properties. Those classes and properties belong to https://hiltonroscoe.com/ns/gufo/infoset#, which models XML Information Set (Second Edition), 4 February 2004. This recommendation cites XML Information Set (Second Edition), 2004, at the undated latest-version address. The edition strings do not match, so this ontology does not import that ontology and does not redeclare those classes or properties." ;
+    rdfs:label "7.2 coverage"@en .
+
+xmlid:Coverage-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xmlid:NoExtension ;
+    rdfs:label "8 coverage"@en .
+
+xmlid:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A names the incorporated documents. Each one is a citation individual in ontology/references.ttl. The edition test does not import those ontologies. This appendix states no domain class." ;
+    rdfs:label "A coverage"@en .
+
+xmlid:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B names documents that are not normative for this recommendation. They are citation individuals. This appendix states no constraint of the recommendation." ;
+    rdfs:label "B coverage"@en .
+
+xmlid:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix C observes that Canonical XML 1.0 inheritance can repeat xml:id values. It states no constraint of this recommendation. Canonical XML 1.0 and Exclusive XML Canonicalization 1.0 are citations and are not imported." ;
+    rdfs:label "C coverage"@en .
+
+xmlid:Coverage-D_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D.1 is a sample DTD declaration. The 10 March 2010 erratum says an xml:id attribute has no special status for XML validity. The normative declared-type rule is DeclaredTypeConstraint on clause 4. This appendix does not add an attribute class." ;
+    rdfs:label "D.1 coverage"@en .
+
+xmlid:Coverage-D_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D.2 is a sample schema declaration. The 10 March 2010 erratum says an xml:id attribute has no special status for schema validity. The schema type definition stays with the schema owner. The normative declared-type rule is DeclaredTypeConstraint on clause 4." ;
+    rdfs:label "D.2 coverage"@en .
+
+xmlid:Coverage-D_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "D.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D.3 is a sample RELAX NG declaration. The 10 March 2010 erratum says RELAX NG has no type-assignment notion of its own. The normative declared-type rule is DeclaredTypeConstraint on clause 4. This appendix does not add an attribute class." ;
+    rdfs:label "D.3 coverage"@en .
+
+xmlid:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E illustrates the normalization step encoded as IdValueNormalization on clause 4. The character-level rules are the attribute-value normalization of the cited XML edition, which this ontology does not import. This appendix states no additional constraint." ;
+    rdfs:label "E coverage"@en .
