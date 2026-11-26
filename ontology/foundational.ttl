@@ -1,0 +1,63 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-xml:id spine"@en ;
+    rdfs:comment """
+        Phase 1 spine of xml:id Version 1.0, W3C Recommendation 9 September 2005.
+        The only imports are gUFO and markup. No domain class is declared.
+        Classes are in ontology/processing.ttl, after the rows in docs/clause-map.md.
+        An upstream ontology is imported only when the edition test passes.
+        None of the cited editions pass that test, so this spine imports no
+        upstream specification ontology.
+
+        Edition test, before any import.
+        XML Information Set. The normative entry names XML Information Set
+        (Second Edition), 2004, and gives the undated address of the latest
+        version. https://hiltonroscoe.com/ns/gufo/infoset# models
+        XML Information Set (Second Edition), 4 February 2004.
+        The day is not the year alone, and the latest-version address is not
+        an edition match. T3 does not apply. T2. Citation in
+        ontology/references.ttl. markup:alignsWith in ontology/alignment.ttl.
+        Not an import. Not a subclass. This ontology does not redeclare an
+        infoset class. The normalized value, attribute type, references,
+        namespace name, local name, and attributes properties stay with the
+        infoset owner.
+
+        XML 1.0. The normative entry names XML 1.0 (Third Edition), 2004, and
+        gives the undated address of the latest version.
+        https://hiltonroscoe.com/ns/gufo/xml# models XML 1.0 (Fifth Edition,
+        26 November 2008). The strings do not match. T3 does not apply: the
+        recommendation also cites XML 1.1 and does not say that Fifth Edition
+        axioms hold for every edition it allows. T2. Not an import.
+        Not a subclass. This ontology does not declare xml1:Element.
+        An xml:id attribute would narrow xml1:Attribute only where every
+        attribute axiom holds and the edition test has passed. The edition
+        test did not pass. Uniqueness is a constraint, not a second attribute
+        class.
+
+        Namespaces in XML, 1999, is not Namespaces in XML 1.0 (Third Edition,
+        8 December 2009). T2. Not an import.
+        XML 1.1, 2004, is not XML 1.1 (Second Edition), 16 August 2006. T2.
+        Not an import. Namespaces in XML 1.1, 2004, has no ontology. T4.
+
+        Follow gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype of
+        each class. Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xmlid:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xmlid:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

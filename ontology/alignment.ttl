@@ -1,0 +1,27 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 already matched for XML 1.0 and for the XML Information Set.
+# This module does not owl:imports either ontology, and it does not subclass
+# their classes. markup:alignsWith is the alignment property declared in
+# gufo-markup. It is not declared again here.
+#
+# xml1:Attribute. No owner axiom is false of xmlid:XmlIdAttribute.
+# The edition test failed, so the class is not a subclass.
+# infoset:AttributeInformationItem. This owner axiom is false: the item is an
+# abstract description and is not an intrinsic mode.
+# Uniqueness is not an attribute class and is not aligned as one.
+# This module does not declare xml1:Element and does not redeclare an infoset class.
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlid#> ;
+    dc:title "gUFO-xml:id alignment"@en ;
+    rdfs:comment "Alignment only. Same idea, different constraints. Not an import and not a subclass."@en .
+
+xmlid:XmlIdAttribute markup:alignsWith xml1:Attribute .
+xmlid:XmlIdAttribute markup:alignsWith infoset:AttributeInformationItem .

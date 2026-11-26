@@ -1,0 +1,112 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xmlid#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-xml:id competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. An xml:id attribute is an intrinsic mode and aligns with the XML attribute and the infoset attribute item. Uniqueness is a constraint and is disjoint with the attribute. Treating uniqueness as that attribute is inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlid#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xmlid#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-attribute-mode> a cq:Question ;
+    cq:id "example-attribute-is-intrinsic-mode" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlid#exampleAttribute>
+            a gufo:IntrinsicMode
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-align-attribute> a cq:Question ;
+    cq:id "attribute-aligns-with-xml-attribute" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Attribute>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-align-item> a cq:Question ;
+    cq:id "attribute-aligns-with-attribute-information-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute>
+            markup:alignsWith <https://hiltonroscoe.com/ns/gufo/infoset#AttributeInformationItem>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-uniqueness-constraint> a cq:Question ;
+    cq:id "uniqueness-is-a-constraint" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlid#IdUniquenessConstraint>
+            rdfs:subClassOf <https://hiltonroscoe.com/ns/gufo/markup#Constraint>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-assignment-event> a cq:Question ;
+    cq:id "assignment-is-an-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/xmlid#IdTypeAssignment>
+            rdfs:subClassOf <http://purl.org/nemo/gufo#Event>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-uniqueness-disjoint> a cq:Question ;
+    cq:id "uniqueness-disjoint-attribute" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/xmlid#IdUniquenessConstraint> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#cq-uniqueness-not-attribute> a cq:Question ;
+    cq:id "uniqueness-is-not-an-attribute" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+        xmlid:uniquenessAsAttribute a xmlid:XmlIdAttribute , xmlid:IdUniquenessConstraint .
+        """ .

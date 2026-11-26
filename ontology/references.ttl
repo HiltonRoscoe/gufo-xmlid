@@ -1,0 +1,90 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. These properties are bookkeeping, not the domain T-box.
+# The edition test compares cit:citedEdition with cit:modeledEdition.
+# Where they differ, the file list must not owl:imports the modeled ontology.
+# A latest-version address is not copied into either string as if it were a date.
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xmlid#> ;
+    dc:title "gUFO-xml:id citation records"@en ;
+    rdfs:comment "T2 where an ontology models a different edition. T4 where no ontology models the cited document. No import whose edition test fails."@en .
+
+xmlid:recommendation a markup:Recommendation ;
+    rdfs:label "xml:id Version 1.0, 9 September 2005"@en ;
+    rdfs:comment "The pinned recommendation. The errata page amends it."@en .
+
+xmlid:errata a markup:Erratum ;
+    rdfs:label "xml:id Version 1.0 errata"@en ;
+    markup:amends xmlid:recommendation ;
+    rdfs:comment "The errata page. The substantive entries of 10 March 2010 correct the non-normative validation appendix. They do not add an attribute class."@en .
+
+xmlid:infoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set (Second Edition), 2004"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "The normative entry names the Second Edition and the year 2004, and gives the undated address of the latest version. That address is not 4 February 2004."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+xmlid:xml10 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 (Third Edition), 2004"@en ;
+    cit:citedEdition "XML 1.0 (Third Edition), 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The normative entry names the Third Edition and the year 2004, and gives the undated address of the latest version. That address is not the Fifth Edition."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+xmlid:xml11 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.1, 2004"@en ;
+    cit:citedEdition "XML 1.1, 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#> ;
+    rdfs:comment "The normative entry names XML 1.1 and the year 2004, and gives the undated address of the latest version. It does not name the Second Edition of 16 August 2006."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+xmlid:namespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML, 1999"@en ;
+    cit:citedEdition "Namespaces in XML, 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The normative entry names Namespaces in XML and the year 1999, and gives the undated address of the latest version. That address is not the Third Edition of 8 December 2009."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+xmlid:namespaces11 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1, 2004"@en ;
+    cit:citedEdition "Namespaces in XML 1.1, 2004" ;
+    rdfs:comment "No ontology models this edition. The Namespaces in XML 1.0 ontology is not used under this name."@en .
+
+xmlid:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119, 1997"@en ;
+    cit:citedEdition "RFC 2119, 1997" ;
+    rdfs:comment "Requirement words. No ontology."@en .
+
+xmlid:xmlSchema a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures, 2001"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures, 2001" ;
+    rdfs:comment "Non-normative. No schema ontology is imported. A schema type definition is not declared here."@en .
+
+xmlid:soap12 a markup:ReferencedPublication ;
+    rdfs:label "SOAP Version 1.2 Part 1, 2003"@en ;
+    cit:citedEdition "SOAP Version 1.2 Part 1, 2003" ;
+    rdfs:comment "Non-normative. Cited because some specifications forbid DTDs. No SOAP ontology is imported."@en .
+
+xmlid:canonicalXml a markup:ReferencedPublication ;
+    rdfs:label "Canonical XML Version 1.0"@en ;
+    cit:citedEdition "Canonical XML Version 1.0" ;
+    rdfs:comment "Named in the non-normative canonicalization appendix. No ontology of this edition is imported."@en .
+
+xmlid:exclusiveCanonicalization a markup:ReferencedPublication ;
+    rdfs:label "Exclusive XML Canonicalization Version 1.0"@en ;
+    cit:citedEdition "Exclusive XML Canonicalization Version 1.0" ;
+    rdfs:comment "Named in the non-normative canonicalization appendix. No ontology of this edition is imported."@en .

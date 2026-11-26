@@ -1,0 +1,158 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#clauses> a owl:Ontology ;
+    dc:title "gUFO-xml:id clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of xml:id Version 1.0. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmlid:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xmlid:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2 Terminology"@en .
+
+xmlid:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3 Syntax"@en .
+
+xmlid:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Processing xml:id Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4 Processing xml:id Attributes"@en .
+
+xmlid:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Informing the Application"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5 Informing the Application"@en .
+
+xmlid:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Errors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6 Errors"@en .
+
+xmlid:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "7 Conformance"@en .
+
+xmlid:Clause-7_1 a cov:Clause ;
+    cov:parentClause xmlid:Clause-7 ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "Conformance to xml:id"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1 Conformance to xml:id"@en .
+
+xmlid:Clause-7_2 a cov:Clause ;
+    cov:parentClause xmlid:Clause-7 ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "XML Information Set Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2 XML Information Set Conformance"@en .
+
+xmlid:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Extensibility"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8 Extensibility"@en .
+
+xmlid:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A References"@en .
+
+xmlid:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "References (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "B References (Non-Normative)"@en .
+
+xmlid:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "Impact on Canonicalization (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "C Impact on Canonicalization (Non-Normative)"@en .
+
+xmlid:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Validation Technologies (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "D Validation Technologies (Non-Normative)"@en .
+
+xmlid:Clause-D_1 a cov:Clause ;
+    cov:parentClause xmlid:Clause-D ;
+    cov:clauseNumber "D.1" ;
+    cov:clauseTitle "With DTD Validation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.1 With DTD Validation"@en .
+
+xmlid:Clause-D_2 a cov:Clause ;
+    cov:parentClause xmlid:Clause-D ;
+    cov:clauseNumber "D.2" ;
+    cov:clauseTitle "With XML Schema Validation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.2 With XML Schema Validation"@en .
+
+xmlid:Clause-D_3 a cov:Clause ;
+    cov:parentClause xmlid:Clause-D ;
+    cov:clauseNumber "D.3" ;
+    cov:clauseTitle "With RELAX NG Validation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "D.3 With RELAX NG Validation"@en .
+
+xmlid:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Attribute Value Normalization on IDs (Non-Normative)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "E Attribute Value Normalization on IDs (Non-Normative)"@en .

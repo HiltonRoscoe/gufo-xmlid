@@ -1,0 +1,24 @@
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#processing-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlid#> ;
+    dc:title "gUFO-xml:id processing examples"@en ;
+    rdfs:comment "One xml:id attribute, the endurant it inheres in, one assignment, and the uniqueness constraint. The host is not an element class. This ontology does not declare xml1:Element."@en .
+
+xmlid:exampleHost a gufo:Object ;
+    rdfs:label "example host of an xml:id attribute"@en ;
+    rdfs:comment "A concrete individual the example attribute inheres in. It is not a declaration of an element class."@en .
+
+xmlid:exampleAttribute a xmlid:XmlIdAttribute ;
+    gufo:inheresIn xmlid:exampleHost ;
+    rdfs:label "example xml:id attribute"@en .
+
+xmlid:exampleAssignment a xmlid:IdTypeAssignment ;
+    rdfs:label "example ID type assignment"@en .
+
+xmlid:idUniqueness a xmlid:IdUniquenessConstraint ;
+    rdfs:label "ID value uniqueness"@en .
