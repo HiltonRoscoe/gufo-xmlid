@@ -1,0 +1,15 @@
+context XmlIdNormalization /* Carriers of the normalization assurance. Phase names are machine state, not a gUFO class. */
+
+sets
+  Attribute /* An xml:id attribute. Not an element, and not an infoset item. */
+  Processor /* The xml:id processor. Distinct from the normalization event. */
+  Phase
+
+constants
+  literal
+  normalized
+
+axioms
+  @phases partition(Phase,{literal},{normalized}) /* literal before the assurance, normalized after it. */
+
+end

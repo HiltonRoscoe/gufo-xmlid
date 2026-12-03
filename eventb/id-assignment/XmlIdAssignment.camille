@@ -1,0 +1,15 @@
+context XmlIdAssignment /* Carriers of ID type assignment. Phase names are machine state, not an ID type token and not an infoset property. */
+
+sets
+  Attribute /* An xml:id attribute. Not an element. */
+  Processor /* The xml:id processor. Distinct from the assignment event. */
+  Phase
+
+constants
+  pending
+  assigned
+
+axioms
+  @phases partition(Phase,{pending},{assigned}) /* pending before assignment, assigned after it. */
+
+end

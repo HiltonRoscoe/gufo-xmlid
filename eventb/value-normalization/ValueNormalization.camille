@@ -1,0 +1,27 @@
+machine ValueNormalization /* The processor assures ID-style normalization for every xml:id attribute, including one a parser did not treat as type ID. No declared-type guard. The phase is not the character equality and not an infoset property. */
+
+sees XmlIdNormalization
+
+variables
+  phase /* literal, then normalized. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ literal
+  end
+
+  event normalize
+  any attribute processor
+  where
+  @grd_phase phase=literal
+  @grd_attribute attribute∈Attribute
+  @grd_processor processor∈Processor
+  then
+  @act_phase phase ≔ normalized
+  end
+
+end

@@ -17,6 +17,14 @@ Definitions in the Turtle are original wording. `xmlid:specQuote` is declared an
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
+## Event-B
+
+Behavioral sentences are Camille text under `eventb/`. The registry is `eventb/behavior-coverage.ttl`. It imports the Event-B coverage vocabulary and does not import the processing module. The reasoned Turtle does not name that vocabulary.
+
+The closure of `https://hiltonroscoe.com/ns/gufo/xmlid#processing` is that module, the spine, gUFO, and markup. Markup has no Event-B model. These developments do not import one. gufo-xml1.0 at `7cf79420a84b4269eefcb16cccf55d3fd5778bee` and gufo-infoset at `80424e018064bd94ff35aa3b9848e4ab283a1396` are already on main and are not restated. The infoset repository has no Event-B model. This module does not import the infoset, XML, XML 1.1, or Namespaces.
+
+`eventb/value-normalization/` is the assurance that every xml:id attribute is normalized, including when a parser did not treat it as type ID. `eventb/id-assignment/` performs ID type assignment with that normalized value, including when a constraint fails. The character equality and the constraint-failure error are recorded: EventBText rejects those formulas, and they are not replaced by a flag. Rodin runs on pull requests as `eventb / rodin`. That job is not a required check. The ontology gate is unchanged.
+
 
 ```
 references/                    pinned edition
@@ -26,6 +34,7 @@ ontology/alignment.ttl         markup:alignsWith. Not an import
 ontology/references.ttl        Citation records. Not in the reasoned graph
 ontology/clauses.ttl           leaf manifest
 ontology/coverage.ttl          one Coverage- entry per leaf
+eventb/                        Camille developments and the coverage registry
 docs/clause-map.md             clause to phase map, including the edition rows
 ```
 
