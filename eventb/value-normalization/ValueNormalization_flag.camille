@@ -1,0 +1,35 @@
+machine ValueNormalization_flag /* Superposition. phase is retained. normalizedFlag is the machine view of the assurance. The gluing invariant is phase = normalized exactly when normalizedFlag is TRUE. */
+
+refines ValueNormalization
+
+sees XmlIdNormalization
+
+variables
+  phase /* Retained from ValueNormalization. */
+  normalizedFlag /* The assurance has been given. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag normalizedFlag∈BOOL
+  @glue phase=normalized⇔normalizedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ literal
+  @init_flag normalizedFlag ≔ FALSE
+  end
+
+  event normalize /* Same guards as the abstract event. Sets the flag as the phase becomes normalized. */
+  refines normalize
+  any attribute processor
+  where
+  @grd_phase phase=literal
+  @grd_attribute attribute∈Attribute
+  @grd_processor processor∈Processor
+  then
+  @act_phase phase ≔ normalized
+  @act_flag normalizedFlag ≔ TRUE
+  end
+
+end

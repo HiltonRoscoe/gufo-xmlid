@@ -1,0 +1,389 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+
+# Sentences of xml:id considered for Rodin.
+# Not part of the reasoned ontology. ontology/processing.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# processing module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "xml:id Event-B coverage"@en ;
+    rdfs:comment "Sentences of xml:id considered for Rodin. Developments are the directories under eventb/. The closure document is https://hiltonroscoe.com/ns/gufo/xmlid#processing."@en .
+
+# --- value normalization (clauses 4 and E) ---------------------------------
+
+xmlid:EventB-normalization-attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rodinComponent "XmlIdNormalization.buc" ;
+    ebcov:rodinElement "Attribute" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Classification; claim: carrier set. The set is the xml:id attribute. It is not an element and not an infoset attribute information item."@en ;
+    rdfs:label "normalization attribute carrier"@en .
+
+xmlid:EventB-normalization-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlid:XmlIdProcessor ;
+    ebcov:rodinComponent "XmlIdNormalization.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdProcessor; class: Classification; claim: carrier set. The processor performs the assurance and stays distinct from the event."@en ;
+    rdfs:label "normalization processor carrier"@en .
+
+xmlid:EventB-normalization-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlIdNormalization.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition literal normalized. Axiom phases partitions Phase into literal and normalized. The constants are machine state, not a gUFO class, not a declared type, and not an infoset property."@en ;
+    rdfs:label "normalization phase"@en .
+
+xmlid:EventB-normalize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "E" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rodinComponent "ValueNormalization.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdValueNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Transition; claim: literal, after normalized. Appendix E says the processor assures both normalization steps for every attribute named xml:id, including when the parser did not treat it as type ID. There is no declared-type guard. This phase is not the character equality in xmlid:EventB-normalization-characters and not the infoset normalized-value property."@en ;
+    rdfs:label "normalization assurance"@en .
+
+xmlid:EventB-normalize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rodinComponent "ValueNormalization_flag.bum" ;
+    ebcov:rodinElement "normalize" ;
+    ebcov:refines "normalize" ;
+    ebcov:guard "phase=literal" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase ≔ normalized" ;
+    ebcov:action "normalizedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdValueNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Transition; claim: literal, after normalized. The concrete event sets the flag as the phase becomes normalized."@en ;
+    rdfs:label "normalization refinement"@en .
+
+xmlid:EventB-normalization-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValueNormalization_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals normalized exactly when the flag is true. The flag is machine state, not a second attribute class."@en ;
+    rdfs:label "normalization gluing invariant"@en .
+
+xmlid:EventB-normalization-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ValueNormalization_flag.bum" ;
+    ebcov:rodinElement "normalizedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a completed assurance. The variable is not a gUFO class."@en ;
+    rdfs:label "normalization flag"@en .
+
+xmlid:EventB-normalization-characters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdValueNormalization; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Transition; claim: literal characters, after leading and trailing spaces removed and space sequences collapsed. EventBText rejects the guard: not Event-B text at '∀' in ∀i·i∈Index∧leading(literalValue,i)⇒removed(i). The sentence is recorded. It is not replaced by a phase or a flag. xmlid:EventB-normalize does not state this equality. The infoset property that would store the result is not imported."@en ;
+    rdfs:label "normalization character equality"@en .
+
+# --- ID type assignment (clauses 2 and 4) ----------------------------------
+
+xmlid:EventB-assignment-attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rodinComponent "XmlIdAssignment.buc" ;
+    ebcov:rodinElement "Attribute" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Classification; claim: carrier set. The assignment changes this attribute. The attribute stays distinct from the event."@en ;
+    rdfs:label "assignment attribute carrier"@en .
+
+xmlid:EventB-assignment-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlid:XmlIdProcessor ;
+    ebcov:rodinComponent "XmlIdAssignment.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdProcessor; class: Classification; claim: carrier set. The processor performs the assignment and stays distinct from the event."@en ;
+    rdfs:label "assignment processor carrier"@en .
+
+xmlid:EventB-assignment-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlIdAssignment.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending assigned. Axiom phases partitions Phase into pending and assigned. The constants are machine state, not an ID type token, not an infoset attribute type, and not a schema type."@en ;
+    rdfs:label "assignment phase"@en .
+
+xmlid:EventB-assign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rodinComponent "IdAssignment.bum" ;
+    ebcov:rodinElement "assign" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "normalized∈BOOL" ;
+    ebcov:guard "normalized=TRUE" ;
+    ebcov:action "phase ≔ assigned" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdTypeAssignment; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Transition; claim: normalized, after assigned. Assignment is performed with the normalized value, including when a constraint fails and including when no declaration was seen. The boolean is that enabling condition. It is not the character equality in xmlid:EventB-normalization-characters. There is no constraint-success guard. The phase does not select an infoset or schema mechanism."@en ;
+    rdfs:label "ID type assignment"@en .
+
+xmlid:EventB-assign-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rodinComponent "IdAssignment_flag.bum" ;
+    ebcov:rodinElement "assign" ;
+    ebcov:refines "assign" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attribute∈Attribute" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "normalized∈BOOL" ;
+    ebcov:guard "normalized=TRUE" ;
+    ebcov:action "phase ≔ assigned" ;
+    ebcov:action "assignedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdTypeAssignment; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Transition; claim: normalized, after assigned. The concrete event sets the flag as the phase becomes assigned."@en ;
+    rdfs:label "assignment refinement"@en .
+
+xmlid:EventB-assignment-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "IdAssignment_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals assigned exactly when the flag is true. The flag is machine state, not a second attribute class."@en ;
+    rdfs:label "assignment gluing invariant"@en .
+
+xmlid:EventB-assignment-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "IdAssignment_flag.bum" ;
+    ebcov:rodinElement "assignedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a completed assignment. The variable is not a gUFO class."@en ;
+    rdfs:label "assignment flag"@en .
+
+xmlid:EventB-constraint-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "D.1" ;
+    ebcov:clauseNumber "D.2" ;
+    ebcov:clauseNumber "D.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdError; class: Transition; claim: constraints fail, after error. An xml:id error occurs for any xml:id attribute that does not satisfy the constraints, including a declared type other than ID. EventBText rejects the guard: not Event-B text at '¬' in ¬(ncName(normalizedValue)∧declaredType(attribute)=id∧unique(normalizedValue)). The sentence is recorded. It is not replaced by a boolean phase, and it is not a guard on xmlid:EventB-assign. Assignment stays enabled when a constraint fails."@en ;
+    rdfs:label "constraint failure error"@en .
+
+# --- recorded, not in a development ----------------------------------------
+
+xmlid:EventB-infoset-normalized-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdValueNormalization; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. The normalized value is written to the infoset normalized-value property, and the appendix stores the example values there. That property stays with the infoset owner. This closure does not import it."@en ;
+    rdfs:label "infoset normalized value"@en .
+
+xmlid:EventB-infoset-references a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdTypeAssignment; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. The processor should update the infoset references property as described in the information set. That property is not in this closure."@en ;
+    rdfs:label "infoset references"@en .
+
+xmlid:EventB-infoset-items a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. No class in this repository declares clause 7.2, so there is no closure document. The items and properties named there are infoset items. This closure does not import them."@en ;
+    rdfs:label "infoset conformance items"@en .
+
+xmlid:EventB-ncname-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlns#. The normalized value is an NCName of the Namespaces recommendation whose version matches the document. The NCName grammar stays with that owner. Namespaces in XML 1.1 has no ontology in this family. The constraint individual stays in OWL."@en ;
+    rdfs:label "NCName grammar"@en .
+
+xmlid:EventB-namespace-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlns#. In a namespace-aware processor the xml prefix is bound to the XML namespace name. That binding is a Namespaces fact. This closure does not import it."@en ;
+    rdfs:label "xml prefix binding"@en .
+
+xmlid:EventB-xml-identifier-mechanism a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml# https://hiltonroscoe.com/ns/gufo/xml11#. XML 1.0 and XML 1.1 declare an attribute as ID, check the lexical form and uniqueness, and allow at most one such attribute on an element. Those processors are not in this closure."@en ;
+    rdfs:label "XML identifier mechanism"@en .
+
+xmlid:EventB-validation-technology a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdConformance; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Conformance of a validating application also follows the rules of its validation technology. Those rules are not in this closure. The recognition half of the clause is the section 4 sentences."@en ;
+    rdfs:label "validation technology"@en .
+
+xmlid:EventB-not-fatal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdError; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. An xml:id error is not fatal, so XML processing continues. Fatal stop and delivery are XML processor behavior. This closure does not import them, and this development does not add a stop event."@en ;
+    rdfs:label "error is not fatal"@en .
+
+xmlid:EventB-report-to-application a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#AssignmentReport; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. When assignment occurs the processor must make the application aware of the assigned attributes. The application is not a class in this closure. The phase of xmlid:EventB-assign is not that awareness."@en ;
+    rdfs:label "report to the application"@en .
+
+xmlid:EventB-unresolved-open a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "A" ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The edition gives no single outcome for these passages. An external DTD subset is optional, SOAP forbids DTDs, and a schema may be absent, so recognition by every consumer is not guaranteed. Application-level choice of which element an ID addresses is out of scope. The time of xml:id processing is left to the application, and users may expect a run when an ID value changes. Implementation-specific cross-reference structures are not a single structure. Appendices A and B have no declaring class in this repository, so they have no closure document; they list citations."@en ;
+    rdfs:label "outcomes the edition leaves open"@en .
+
+xmlid:EventB-unresolved-encourage a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "D.1" ;
+    ebcov:clauseNumber "D.2" ;
+    ebcov:clauseNumber "D.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Undetermined; claim: unresolved. Authors and grammar authors are encouraged to name identifiers xml:id and to declare that name as ID. Encouraged does not choose a single outcome. The mandatory declared-type rule stays xmlid:EventB-declared-type."@en ;
+    rdfs:label "encouraged naming"@en .
+
+xmlid:EventB-unresolved-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#IdTypeAssignment; carrier: none; class: Undetermined; claim: unresolved. Implementors are encouraged to support xml:id processing and to make ID type assignment the default. Encouraged does not choose a single outcome. The processing step itself is xmlid:EventB-assign."@en ;
+    rdfs:label "encouraged default assignment"@en .
+
+xmlid:EventB-unresolved-report-how a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlid#AssignmentReport; carrier: none; class: Undetermined; claim: unresolved. How assignment is reported is implementation dependent. The edition names the infoset attribute type, a PSVI type definition of xs:ID, and some other way, and it does not choose. The must-report sentence is xmlid:EventB-report-to-application."@en ;
+    rdfs:label "reporting mechanism"@en .
+
+xmlid:EventB-unresolved-error-report a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdError; class: Undetermined; claim: unresolved. Errors should be reported, and silence is strongly discouraged, but the edition does not forbid silence. Silence is not a second error class. The occurrence of the error is xmlid:EventB-constraint-error."@en ;
+    rdfs:label "whether an error is reported"@en .
+
+xmlid:EventB-unresolved-canonical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Undetermined; claim: unresolved. No class in this repository declares clause C, so there is no closure document. Canonical XML is likely to duplicate xml:id values and the edition does not require that outcome. Exclusive canonicalization is named as an alternative and is not chosen. Neither specification is imported."@en ;
+    rdfs:label "canonicalization impact"@en .
+
+# --- left in OWL -----------------------------------------------------------
+
+xmlid:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:XmlIdLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The recommendation is a separate processing layer and is not an XML document grammar. The relationship is state-independent."@en ;
+    rdfs:label "xml:id language"@en .
+
+xmlid:EventB-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:XmlIdProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdProcessor; class: Classification; claim: subclass http://purl.org/nemo/gufo#Object. An xml:id processor is one software module that works with an XML processor. It is not the assignment event. The relationship is state-independent."@en ;
+    rdfs:label "xml:id processor"@en .
+
+xmlid:EventB-error-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:XmlIdError ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdError; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Violation. An xml:id error is the violation situation. The occurrence when a constraint fails is xmlid:EventB-constraint-error. The relationship is state-independent."@en ;
+    rdfs:label "xml:id error situation"@en .
+
+xmlid:EventB-validation-distinct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:IdTypeAssignment ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#IdTypeAssignment; class: Classification; claim: disjoint validation. Validation compares a document with a grammar. Type assignment is a different process, and a non-validating processor can still assign types from the internal subset. The distinction is state-independent."@en ;
+    rdfs:label "validation is not assignment"@en .
+
+xmlid:EventB-attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Classification; claim: subclass http://purl.org/nemo/gufo#IntrinsicMode. This specification licenses the attribute name xml:id. The mode is not an element. A non-namespace-aware processor can still use the attribute. The relationship is state-independent."@en ;
+    rdfs:label "xml:id attribute"@en .
+
+xmlid:EventB-ncname-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:NcNameConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#NcNameConstraint; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. The normalized value must be an NCName. The grammar is xmlid:EventB-ncname-grammar. The rule is state-independent."@en ;
+    rdfs:label "NCName constraint"@en .
+
+xmlid:EventB-declared-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:clauseNumber "D.1" ;
+    ebcov:clauseNumber "D.2" ;
+    ebcov:clauseNumber "D.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:DeclaredTypeConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#DeclaredTypeConstraint; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. Every declaration of xml:id must specify ID. The sample declarations in appendix D restate that rule and add no second outcome. The rule is state-independent."@en ;
+    rdfs:label "declared type constraint"@en .
+
+xmlid:EventB-uniqueness-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:IdUniquenessConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#IdUniquenessConstraint; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. The values of all ID-typed attributes in a document, including every xml:id attribute, should be unique. The failure of the rule is xmlid:EventB-constraint-error. The rule is state-independent."@en ;
+    rdfs:label "ID uniqueness constraint"@en .
+
+xmlid:EventB-one-id-not-imposed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:XmlIdAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdAttribute; class: Classification; claim: cardinality not one ID attribute per element. Validation technologies may impose that limit. xml:id processing does not. The relationship is state-independent."@en ;
+    rdfs:label "one ID per element is not imposed"@en .
+
+xmlid:EventB-requirement-levels a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration must should. The requirement words are the RFC 2119 levels. Constraints that must be assured are mandatory, constraints that should be assured are recommended, and this specification defines no simply optional constraint. The levels are state-independent."@en ;
+    rdfs:label "requirement levels"@en .
+
+xmlid:EventB-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:XmlIdConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdConformance; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xmlid#XmlIdError. A document is conformant when it generates no xml:id error. Recognition of the attributes is the section 4 sentences. The relationship is state-independent."@en ;
+    rdfs:label "xml:id conformance"@en .
+
+xmlid:EventB-no-extension a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlid:NoExtension ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlid#NoExtension; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. The specification does not provide for changing the attribute name, the values that count as IDs, or the places those attributes occur. The rule is state-independent."@en ;
+    rdfs:label "no extension"@en .
