@@ -1,0 +1,29 @@
+machine IdAssignment /* Assignment is performed with a normalized value. No constraint-success guard: a failing constraint does not disable the event. The phase is not an infoset attribute type and not a schema type. */
+
+sees XmlIdAssignment
+
+variables
+  phase /* pending, then assigned. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event assign
+  any attribute processor normalized
+  where
+  @grd_phase phase=pending
+  @grd_attribute attribute∈Attribute
+  @grd_processor processor∈Processor
+  @grd_normalized normalized∈BOOL
+  @grd_ready normalized=TRUE
+  then
+  @act_phase phase ≔ assigned
+  end
+
+end

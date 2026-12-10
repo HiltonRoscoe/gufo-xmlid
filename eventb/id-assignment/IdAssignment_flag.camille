@@ -1,0 +1,37 @@
+machine IdAssignment_flag /* Superposition. phase is retained. assignedFlag is the machine view of assignment having occurred. The gluing invariant is phase = assigned exactly when assignedFlag is TRUE. */
+
+refines IdAssignment
+
+sees XmlIdAssignment
+
+variables
+  phase /* Retained from IdAssignment. */
+  assignedFlag /* Assignment has occurred. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag assignedFlag∈BOOL
+  @glue phase=assigned⇔assignedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag assignedFlag ≔ FALSE
+  end
+
+  event assign /* Same guards as the abstract event. Sets the flag as the phase becomes assigned. */
+  refines assign
+  any attribute processor normalized
+  where
+  @grd_phase phase=pending
+  @grd_attribute attribute∈Attribute
+  @grd_processor processor∈Processor
+  @grd_normalized normalized∈BOOL
+  @grd_ready normalized=TRUE
+  then
+  @act_phase phase ≔ assigned
+  @act_flag assignedFlag ≔ TRUE
+  end
+
+end
